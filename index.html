@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open-Meteo Demo</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Weather — Open-Meteo</h1>
+    <nav class="tabs">
+      <button id="tab-current" aria-selected="true">Current</button>
+      <button id="tab-forecast" aria-selected="false">Forecast</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="panel-current" aria-labelledby="tab-current">
+      <h2>Current Conditions</h2>
+      <form id="loc-form" class="row">
+        <label>
+          Latitude
+          <input type="number" id="lat" step="0.0001" value="35.7796" />
+        </label>
+        <label>
+          Longitude
+          <input type="number" id="lon" step="0.0001" value="-78.6382" />
+        </label>
+        <button id="btn-current" type="button">Get Current</button>
+      </form>
+      <div id="current-card" class="card">Enter a location and click Get Current.</div>
+    </section>
+
+    <section id="panel-forecast" aria-labelledby="tab-forecast" hidden>
+      <h2>Daily Forecast</h2>
+      <form class="row">
+        <label>
+          Days
+          <input type="number" id="days" min="1" max="7" value="5" />
+        </label>
+        <button id="btn-forecast" type="button">Get Forecast</button>
+      </form>
+      <ul id="forecast-list" class="grid"></ul>
+    </section>
+  </main>
+
+  <footer class="container muted">Data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
